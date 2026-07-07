@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fullstack Learning · Demos</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(1200px 600px at 50% -10%, #1e293b, #0f172a);
+        color: #e2e8f0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        padding: 2rem;
+      }
+      .wrap { max-width: 640px; text-align: center; }
+      h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+      p.lead { color: #94a3b8; margin: 0 0 2rem; }
+      .cards { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+      a.card {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 1.5rem;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      a.card:hover { transform: translateY(-3px); }
+      a.card.react:hover { border-color: #61dafb; }
+      a.card.vue:hover { border-color: #42b883; }
+      .emoji { font-size: 2.2rem; }
+      .card h2 { margin: 0.5rem 0 0.25rem; }
+      .card span { color: #94a3b8; font-size: 0.9rem; }
+      .note {
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        line-height: 1.5;
+      }
+      code { background: #0b1120; padding: 0.1rem 0.35rem; border-radius: 5px; }
+      .repo { margin-top: 1.5rem; }
+      .repo a { color: #61dafb; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Task Manager — Fullstack Demo</h1>
+      <p class="lead">
+        The same layered-architecture Task app, implemented in both React and Vue,
+        talking to a shared Python (FastAPI) backend.
+      </p>
+      <div class="cards">
+        <a class="card react" href="./react/">
+          <div class="emoji">⚛️</div>
+          <h2>React version</h2>
+          <span>React 18 · Vite · TypeScript</span>
+        </a>
+        <a class="card vue" href="./vue/">
+          <div class="emoji">🟢</div>
+          <h2>Vue version</h2>
+          <span>Vue 3 · Pinia · Vite · TypeScript</span>
+        </a>
+      </div>
+      <p class="note">
+        These hosted builds run in <strong>offline demo mode</strong> (data stored in your
+        browser) because GitHub Pages only serves static files. To use the real Python
+        backend, run the stack locally: <code>cd demos &amp;&amp; docker compose up --build</code>.
+      </p>
+      <p class="repo">
+        <a href="https://github.com/love3/fullstack-learning">← Back to the repository</a>
+      </p>
+    </div>
+  </body>
+</html>

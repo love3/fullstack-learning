@@ -1,0 +1,67 @@
+name: Deploy demos to GitHub Pages
+
+# Builds the React and Vue demo frontends and publishes them to GitHub Pages:
+#   https://<user>.github.io/fullstack-learning/          -> landing page
+#   https://<user>.github.io/fullstack-learning/react/    -> React demo
+#   https://<user>.github.io/fullstack-learning/vue/      -> Vue demo
+#
+# NOTE: enable Pages first — repo Settings → Pages → Build and deployment →
+# Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build React demo
+        working-directory: demos/frontend-react
+        run: |
+          npm ci
+          npx vite build --base=/fullstack-learning/react/
+
+      - name: Build Vue demo
+        working-directory: demos/frontend-vue
+        run: |
+          npm ci
+          npx vite build --base=/fullstack-learning/vue/
+
+      - name: Assemble site
+        run: |
+          mkdir -p site/react site/vue
+          cp demos/landing.html site/index.html
+          cp -r demos/frontend-react/dist/* site/react/
+          cp -r demos/frontend-vue/dist/* site/vue/
+          touch site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
